@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Tell the browser to use the embedded stylesheet with id="stylesheet" -->
+<?xml-stylesheet type="text/xsl" href="#stylesheet"?>
+
+<!DOCTYPE notepad [
+  <!-- ======= DTD: structure & rules ======= -->
+  <!ELEMENT notepad (note+)>
+  <!ELEMENT note (title, content, author?, date?, priority?)>
+  <!ELEMENT title (#PCDATA)>
+  <!ELEMENT content (#PCDATA)>
+  <!ELEMENT author (#PCDATA)>
+  <!ELEMENT date (#PCDATA)>
+  <!ELEMENT priority (#PCDATA)>
+  <!-- note must have unique id; category defaults to 'general' -->
+  <!ATTLIST note id ID #REQUIRED>
+  <!ATTLIST note category CDATA "general">
+  <!-- priority element has a 'level' attribute restricted to 1..5 -->
+  <!ATTLIST priority level (1 | 2 | 3 | 4 | 5) "3">
+]>
+
+<!-- ======= XML data (your notepad entries) ======= -->
+<notepad>
+  <note id="n1" category="personal">
+    <title>AKTU Coll Notepad</title>
+    <content>Welcome to AKTU College Notepad. Use this to store short notes and reminders.</content>
+    <author>R. Kumar</author>
+    <date>2025-11-09</date>
+    <priority level="2">Important</priority>
+  </note>
+
+  <note id="n2" category="exam">
+    <title>Exam Reminder</title>
+    <content>Database Systems exam on 2025-12-01. Prepare SQL and normalization.</content>
+    <author>S. Sharma</author>
+    <date>2025-11-01</date>
+    <priority level="1">Urgent</priority>
+  </note>
+
+  <note id="n3" category="project">
+    <title>Project Work</title>
+    <content>Finish the Web Technology project report and presentation slides.</content>
+    <author>Team A</author>
+    <date>2025-11-20</date>
+    <priority level="3">Normal</priority>
+  </note>
+</notepad>
+
+<!-- ======= Embedded XSLT (transform to HTML) ======= -->
+<xsl:stylesheet id="stylesheet" version="1.0"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <xsl:output method="html" indent="yes" doctype-public="-//W3C//DTD HTML 4.01 Transitional//EN"/>
+  <xsl:template match="/">
+    <html>
+      <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>AKTU Coll Notepad</title>
+
+        <!-- ======= Embedded CSS ======= -->
+        <style type="text/css">
+          body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 20px;
+            background: #f8f9fb;
+            color: #222;
+          }
+          #container {
+            max-width: 900px;
+            margin: 0 auto;
+          }
+          h1 {
+            color: #1f4e79;
+            margin-bottom: 5px;
+          }
+          .intro {
+            color: #555;
+            margin-bottom: 20px;
+          }
+          .note {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+          }
+          .note-header {
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
+            flex-wrap: wrap;
+          }
+          .note-header h2 {
+            margin: 0;
+            font-size: 1.1em;
+          }
+          .meta {
+            color: #666;
+            font-size: 0.85em;
+            margin-left: 8px;
+          }
+          .prio {
+            margin-left: auto;
+            font-weight: bold;
+            color: #b33;
+          }
+          .note-body {
+            margin-top: 8px;
+            margin-bottom: 8px;
+          }
+          .note-footer {
+            font-size: 0.9em;
+            color: #333;
+            border-top: 1px dashed #eee;
+            padding-top: 6px;
+          }
+        </style>
+      </head>
+
+      <body>
+        <div id="container">
+          <h1>AKTU Coll Notepad</h1>
+          <p class="intro">This view is produced by transforming the XML with embedded XSL and styled via embedded CSS.</p>
+
+          <!-
